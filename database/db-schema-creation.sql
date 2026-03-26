@@ -1,11 +1,12 @@
--- Create the products table
-CREATE TABLE product (
+CREATE DATABASE IF NOT EXISTS reviewsdb;
+USE reviewsdb;
+
+CREATE TABLE IF NOT EXISTS product (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(80) NOT NULL
 );
 
--- Create the reviews table
-CREATE TABLE review (
+CREATE TABLE IF NOT EXISTS review (
     id INT PRIMARY KEY AUTO_INCREMENT,
     content VARCHAR(200) NOT NULL,
     product_id INT NOT NULL,

@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    networks:
+      - appnetwork
+    depends_on:
+      - backend
+
+  backend:
+    build: ./api-backend
+    ports:
+      - "81:80"
+    networks:
+      - appnetwork
+    depends_on:
+      - database
+    environment:
+      DB_USERNAME: appuser
+      DB_PASSWORD: crackers
+      DB_ENDPOINT: database
+      DB_NAME: reviewsdb
+
+  database:
+    build: ./database
+    restart: always
+    environment:
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: crackers
+      MYSQL_DATABASE: reviewsdb
+      MYSQL_ROOT_PASSWORD: crackers1234
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - appnetwork
+
+networks:
+  appnetwork:
+
+volumes:
+  db_data:
